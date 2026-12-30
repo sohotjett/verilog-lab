@@ -13,7 +13,7 @@
 | vvp 仿真器 | 同目录，已可用 |
 | 一键仿真脚本 | `sim.ps1`，本目录下 |
 | GTKWave（看波形） | 今晚不装，先用 `$display` 打印，够用 |
-| Git | 后台安装中，装完再建仓库 |
+| Git 2.56.1（便携版） | 已装 `C:\Users\cook\eda\git\cmd`，已加入用户 PATH，仓库已初始化并提交 |
 
 新开一个 PowerShell 窗口，输入 `iverilog -V` 能看到版本号，就说明 PATH 生效了。
 
@@ -105,9 +105,27 @@ vvp build\x.vvp
 ## 八、目录约定
 
 ```
-verilog-lab\
+verilog-lab\            <- 这个目录本身就是 git 仓库根（已 init 并提交 3dd90c7）
   sim.ps1              一键编译+仿真
   day01\               今天的练习（不要删，W1 结束要回看）
-  build\               编译产物 .vvp，可随时清空
-  rv32i-core\          W2 开始在这里写 CPU（git 仓库根目录）
+  build\               编译产物 .vvp，已写进 .gitignore
+  rv32i-core\          W2 开始在这里写 CPU
 ```
+
+## 九、Git 常用四条（新开终端后直接可用）
+
+```powershell
+git status                     # 看改了哪些文件
+git add -A; git commit -m "说明"   # 存一个存档点
+git log --oneline              # 看历史
+git push                       # 推到 GitHub（第一次要先建远程仓库 + 登录）
+```
+
+第一次推 GitHub，在你自己的仓库页面上建好空仓库后执行：
+
+```powershell
+git remote add origin https://github.com/你的用户名/verilog-lab.git
+git push -u origin main
+```
+
+会弹窗让你登录 GitHub（授权一次就够）。仓库设成 **Public**，简历上才能贴链接。
